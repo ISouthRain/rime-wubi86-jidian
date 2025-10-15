@@ -10,6 +10,7 @@ patch:
   # 菜单中可选的方案列表，可根据喜好自行调整顺序，第一位为默认方案
   schema_list:
     - schema: wubi86_jidian             # 五笔
+    - schema: double_pinyin_flypy        # 小鹤双拼
     - schema: numbers                   # 大写数字
     - schema: wubi86_jidian_pinyin      # 五笔拼音混输
     - schema: wubi86_jidian_trad        # 五笔 - 简入繁出
@@ -23,6 +24,7 @@ patch:
     hotkeys:        # 弹出菜单的快捷键
       - "Control+0"
       - "Shift+Control+0"
+      - "Control+grave" # 注意是control+`，不是command+`
     abbreviate_options: true
     caption: "【 输入法设置 】"
     option_list_separator: "｜"
@@ -52,6 +54,10 @@ patch:
 #      - { when: has_menu, accept: period, send: 3 } # 候选3 用句号选择
       - { when: has_menu, accept: semicolon, send: 2 }  # 候选2 用分号
       - { when: has_menu, accept: apostrophe, send: 3 } # 候选3 用单引号
+
+      # 上下翻页 , .
+      - { when: paging, accept: comma, send: Page_Up } # "," 上一页
+      - { when: has_menu, accept: period, send: Page_Down } # "." 下一页
 
       # 上下翻页 [ ]
       - { when: has_menu, accept: bracketleft, send: Page_Up }
